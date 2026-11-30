@@ -1,0 +1,58 @@
+[
+  {
+    "id": "conn.bolivar.galveston",
+    "relativePath": "def/ferry/connection/bolivar_galveston.dlc_tx.sii",
+    "from": "Bolivar",
+    "to": "Galveston",
+    "fromId": "bolivar",
+    "toId": "galveston",
+    "type": "ferry",
+    "vanillaPrice": 0,
+    "vanillaTime": 18,
+    "vanillaDistance": 4,
+    "source": "DLC (tx)",
+    "rawContent": "SiiNunit\n{\nferry_connection : conn.bolivar.galveston {\n\tprice: 0\n\ttime: 18\n\tdistance: 4\n}\n}\n"
+  },
+  {
+    "id": "conn.coupeville.porttownsend",
+    "relativePath": "def/ferry/connection/coupeville_port_townsend.dlc_wa.sii",
+    "from": "Coupeville",
+    "to": "Port Townsend",
+    "fromId": "coupeville",
+    "toId": "porttownsend",
+    "type": "ferry",
+    "vanillaPrice": 100,
+    "vanillaTime": 35,
+    "vanillaDistance": 10,
+    "source": "DLC (wa)",
+    "rawContent": "SiiNunit\n{\nferry_connection : conn.coupeville.porttownsend {\n\tprice: 100\n\ttime: 35\n\tdistance: 10\n}\n}\n"
+  },
+  {
+    "id": "conn.galveston.bolivar",
+    "relativePath": "def/ferry/connection/galveston_bolivar.dlc_tx.sii",
+    "from": "Galveston",
+    "to": "Bolivar",
+    "fromId": "galveston",
+    "toId": "bolivar",
+    "type": "ferry",
+    "vanillaPrice": 0,
+    "vanillaTime": 18,
+    "vanillaDistance": 4,
+    "source": "DLC (tx)",
+    "rawContent": "SiiNunit\n{\nferry_connection : conn.galveston.bolivar {\n\tprice: 0\n\ttime: 18\n\tdistance: 4\n}\n}\n"
+  },
+  {
+    "id": "conn.porttownsend.coupeville",
+    "relativePath": "def/ferry/connection/port_townsend_coupeville.dlc_wa.sii",
+    "from": "Port Townsend",
+    "to": "Coupeville",
+    "fromId": "porttownsend",
+    "toId": "coupeville",
+    "type": "ferry",
+    "vanillaPrice": 100,
+    "vanillaTime": 35,
+    "vanillaDistance": 10,
+    "source": "DLC (wa)",
+    "rawContent": "SiiNunit\n{\nferry_connection : conn.porttownsend.coupeville {\n\tprice: 100\n\ttime: 35\n\tdistance: 10\n}\n}\n"
+  }
+]

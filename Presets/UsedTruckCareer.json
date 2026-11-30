@@ -425,5 +425,77 @@
       "MinAccessoryPriceCoef": "0.08",
       "PriceRangeCoef": "0.25"
     }
+  },
+  "RoadTrip": {
+    "Revenue": {
+      "QuickJobRevenueFixed": "80",
+      "QuickJobRevenueCoefPerKm": "1.15",
+      "DispatchJobRevenueFixed": "90",
+      "DispatchJobRevenueCoefPerKm": "1.45",
+      "RewardBonusValuable": "0.15",
+      "RewardBonusFragile": "0.15",
+      "RewardBonusExpress": "0.15",
+      "AbandonedJobFine": "2000"
+    },
+    "Progression": {
+      "Streak1Count": "2",
+      "Streak1Bonus": "0.01",
+      "Streak2Count": "5",
+      "Streak2Bonus": "0.03",
+      "Streak3Count": "10",
+      "Streak3Bonus": "0.05",
+      "Streak4Count": "20",
+      "Streak4Bonus": "0.1",
+      "Tier1Rating": "0",
+      "Tier2Rating": "2.6",
+      "Tier3Rating": "3.6",
+      "Tier4Rating": "4.6",
+      "Tier1RewardBonus": "0",
+      "Tier2RewardBonus": "0.1",
+      "Tier3RewardBonus": "0.2",
+      "Tier4RewardBonus": "0.3",
+      "Tier1MaxDistance": "450",
+      "Tier2MaxDistance": "630",
+      "Tier3MaxDistance": "765",
+      "Tier4MaxDistance": "900"
+    },
+    "Simulation": {
+      "SimulationAvgSpeed": "80.0",
+      "MaximumDrivingTime": "720",
+      "SleepingTime": "600",
+      "DeliveryWindow0": "400",
+      "DeliveryWindow1": "250",
+      "DeliveryWindow2": "90",
+      "DeliveryTimeBuffer0": "20",
+      "DeliveryTimeBuffer1": "10",
+      "DeliveryTimeBuffer2": "0"
+    },
+    "Satisfaction": {
+      "RatingNoPrioNegative": "0.2",
+      "RatingNoPrioNeutral": "1.0",
+      "RatingNoPrioPositive": "1.5",
+      "RatingWithPrioNegative": "0.0",
+      "RatingWithPrioNeutral": "1.5",
+      "RatingWithPrioPositive": "2.0",
+      "CustomerBonusNoPrioNegative": "-0.2",
+      "CustomerBonusNoPrioNeutral": "0.0",
+      "CustomerBonusNoPrioPositive": "0.1",
+      "CustomerBonusWithPrioNegative": "-0.5",
+      "CustomerBonusWithPrioNeutral": "0.0",
+      "CustomerBonusWithPrioPositive": "0.2",
+      "NormalCargoDamagePos": "8.0",
+      "NormalCargoDamageNeu": "50.0",
+      "FragileCargoDamagePos": "4.0",
+      "FragileCargoDamageNeu": "40.0",
+      "NormalCarDamagePos": "8.0",
+      "NormalCarDamageNeu": "50.0",
+      "ValuableCarDamagePos": "4.0",
+      "ValuableCarDamageNeu": "40.0"
+    }
+  },
+  "Ferries": {
+    "GlobalPricePercent": -10,
+    "GlobalTimePercent": 0,
+    "Overrides": {}
   }
 }

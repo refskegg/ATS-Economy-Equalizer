@@ -51,5 +51,17 @@ namespace ATS_ModTool
         [Description("Generierungszeiten, Laufleistung, Dauerschäden und Preisfaktoren.")]
         [TypeConverter(typeof(ExpandableObjectConverter))]
         public UsedVehicleSettings UsedVehicles { get; set; } = new UsedVehicleSettings();
+
+        [Category("9. Road Trip (Car Mode)")]
+        [DisplayName("Road Trip (Car Mode)")]
+        [Description("Kurier-Einnahmen, Serien- & Tier-Boni, Lieferfenster, Kundenbewertungen und Schadenstoleranzen für den Pkw-Modus (car_economy_data.sii).")]
+        [TypeConverter(typeof(ExpandableObjectConverter))]
+        public RoadTripSettings RoadTrip { get; set; } = new RoadTripSettings();
+
+        [Category("Fährenmanager")]
+        [DisplayName("Fährenmanager")]
+        [Description("Globale und individuelle Überfahrtspreise sowie Fahrzeiten für Fähren und Züge aus ATS-DLCs und Map-Mods (z. B. ProMods Canada, Reforma, Coast to Coast, Alaska NTTF).")]
+        [TypeConverter(typeof(ExpandableObjectConverter))]
+        public FerrySettings Ferries { get; set; } = new FerrySettings();
     }
 }

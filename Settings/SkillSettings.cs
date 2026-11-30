@@ -100,6 +100,15 @@ namespace ATS_ModTool
             ExportRankArray(ref content, @"\.skills\.adr\.xp", "percentage_increase_per_rank", ADR.Xp);
         }
 
+        private static readonly Regex ValidSiiNumberRegex = new Regex(@"^-?\d+(\.\d+)?([eE][+-]?\d+)?$", RegexOptions.Compiled);
+
+        private static string? NormalizeNumericValue(string? val)
+        {
+            if (string.IsNullOrWhiteSpace(val)) return null;
+            string normalized = val.Trim().Replace(',', '.');
+            return ValidSiiNumberRegex.IsMatch(normalized) ? normalized : null;
+        }
+
         private void ImportRankArray(string content, string blockPattern, string propertyName, SkillRankValues target)
         {
             Match blockMatch = new Regex($@"{blockPattern}[^}}]*?\{{(?<inner>[^}}]+)\}}").Match(content);
@@ -141,14 +150,21 @@ namespace ATS_ModTool
             // Remove existing array lines for this attribute completely
             string cleaned = Regex.Replace(inner, $@"[ \t]*{propertyName}\[\]:[^\r\n]*(\r?\n)?", "");
 
+            string r1 = NormalizeNumericValue(values.Rank1) ?? "0.0";
+            string r2 = NormalizeNumericValue(values.Rank2) ?? "0.0";
+            string r3 = NormalizeNumericValue(values.Rank3) ?? "0.0";
+            string r4 = NormalizeNumericValue(values.Rank4) ?? "0.0";
+            string r5 = NormalizeNumericValue(values.Rank5) ?? "0.0";
+            string r6 = NormalizeNumericValue(values.Rank6) ?? "0.0";
+
             // Format and indent all 6 rank lines cleanly
             string newEntries =
-                $"\n\t{propertyName}[]: {values.Rank1}" +
-                $"\n\t{propertyName}[]: {values.Rank2}" +
-                $"\n\t{propertyName}[]: {values.Rank3}" +
-                $"\n\t{propertyName}[]: {values.Rank4}" +
-                $"\n\t{propertyName}[]: {values.Rank5}" +
-                $"\n\t{propertyName}[]: {values.Rank6}\n";
+                $"\n\t{propertyName}[]: {r1}" +
+                $"\n\t{propertyName}[]: {r2}" +
+                $"\n\t{propertyName}[]: {r3}" +
+                $"\n\t{propertyName}[]: {r4}" +
+                $"\n\t{propertyName}[]: {r5}" +
+                $"\n\t{propertyName}[]: {r6}\n";
 
             // Replace block including closing brace '}' at the exact index position
             string replacement = header + cleaned.TrimEnd() + newEntries + "}";
@@ -163,8 +179,10 @@ namespace ATS_ModTool
 
         private void UpdateBlockParameter(ref string content, string blockId, string paramName, string newVal)
         {
+            string? safe = NormalizeNumericValue(newVal);
+            if (safe == null) return;
             Regex regex = new Regex($@"({blockId}[^}}]*?{paramName}:\s*)[0-9eE.-]+");
-            content = regex.Replace(content, $"${{1}}{newVal}", 1);
+            content = regex.Replace(content, $"${{1}}{safe}", 1);
         }
     }
 

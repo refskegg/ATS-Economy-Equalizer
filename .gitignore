@@ -4,16 +4,18 @@ obj/
 publish/
 *.exe
 *.scs
+
+# IDE & User Settings
 *.user
 .vs/
 
-# ATS Port & Temporary Work Files
+# Local Game Extracts, Tools & Planning Docs
 def/
-Planning.md
+Tools/
+Planning/
+
+# Temporary Export & Import Test Folders
 ATS_Export_*/
 ATS_Import_*/
 ETS2_Export_*/
 ETS2_Import_*/
-
-# Interne Bugfix- & Analyse-Dokumentation
-BF*.md
